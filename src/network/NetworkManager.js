@@ -8,8 +8,10 @@ export class NetworkManager {
     this.roomCode = null;
     this.isHost = false;
 
-    // Default to localhost for development
-    this.signalingServer = 'ws://localhost:8080';
+    // Use production server, fallback to localhost for development
+    this.signalingServer = window.location.hostname === 'localhost'
+      ? 'ws://localhost:8080'
+      : 'wss://multiworld-signaling.onrender.com';
   }
 
   connect() {
