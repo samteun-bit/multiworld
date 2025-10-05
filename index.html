@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multiplayer World</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      background: #000;
+    }
+    #app {
+      width: 100vw;
+      height: 100vh;
+    }
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    /* UI Container */
+    #ui-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #ui-container > * {
+      pointer-events: auto;
+    }
+    /* Main Menu */
+    #main-menu {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0, 0, 0, 0.9);
+      padding: 40px;
+      border-radius: 10px;
+      color: white;
+      text-align: center;
+      min-width: 400px;
+    }
+    #main-menu h1 {
+      margin-bottom: 30px;
+      font-size: 32px;
+    }
+    #main-menu button {
+      width: 100%;
+      padding: 15px;
+      margin: 10px 0;
+      font-size: 16px;
+      cursor: pointer;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+    #main-menu button:hover {
+      background: #45a049;
+    }
+    #main-menu input {
+      width: 100%;
+      padding: 15px;
+      margin: 10px 0;
+      font-size: 16px;
+      border: 2px solid #333;
+      border-radius: 5px;
+      background: #222;
+      color: white;
+    }
+    .hidden {
+      display: none !important;
+    }
+    /* In-Game UI */
+    #ingame-ui {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      color: white;
+      background: rgba(0, 0, 0, 0.7);
+      padding: 15px;
+      border-radius: 5px;
+    }
+    #players-list {
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    #room-code-display {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      color: white;
+      background: rgba(0, 0, 0, 0.7);
+      padding: 15px;
+      border-radius: 5px;
+    }
+    /* Settings Panel */
+    #settings-panel {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0, 0, 0, 0.9);
+      padding: 30px;
+      border-radius: 10px;
+      color: white;
+      min-width: 300px;
+    }
+    #settings-panel h2 {
+      margin-bottom: 20px;
+    }
+    #settings-panel label {
+      display: block;
+      margin: 10px 0;
+    }
+    #settings-panel button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 20px;
+      cursor: pointer;
+      background: #2196F3;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="ui-container">
+      <!-- Main Menu -->
+      <div id="main-menu">
+        <h1>Multiplayer World</h1>
+        <button id="create-room-btn">Create Room</button>
+        <input type="text" id="room-code-input" placeholder="Enter Room Code" />
+        <button id="join-room-btn">Join Room</button>
+        <button id="settings-btn">Settings</button>
+      </div>
+
+      <!-- In-Game UI -->
+      <div id="ingame-ui" class="hidden">
+        <div>Players Online: <span id="player-count">1</span></div>
+        <div id="players-list"></div>
+      </div>
+
+      <!-- Room Code Display -->
+      <div id="room-code-display" class="hidden">
+        <div>Room Code: <strong id="room-code-text"></strong></div>
+      </div>
+
+      <!-- Settings Panel -->
+      <div id="settings-panel" class="hidden">
+        <h2>Settings</h2>
+        <label>
+          <input type="checkbox" id="fullscreen-toggle" /> Fullscreen
+        </label>
+        <label>
+          Graphics Quality:
+          <select id="graphics-quality">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+        <label>
+          Mouse Sensitivity:
+          <input type="range" id="mouse-sensitivity" min="0.1" max="2" step="0.1" value="1" />
+        </label>
+        <button id="close-settings-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
