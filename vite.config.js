@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: '/multiplayerworld2/',
+  base: '/multiworld/',
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
